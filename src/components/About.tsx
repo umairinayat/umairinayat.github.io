@@ -31,20 +31,20 @@ export function About() {
                 I&apos;m an <span className="text-violet-400 font-medium">AI Full Stack Engineer</span> at{" "}
                 <span className="text-violet-400 font-medium">A&apos;sTechware</span>, where I build backend
                 systems, APIs, and automation platforms with LLMs and GenAI wired into real business
-                workflows — RAG pipelines, agentic workflows, and vector search behind Node.js and Ruby on
+                workflows: RAG pipelines, agentic workflows, and vector search behind Node.js and Ruby on
                 Rails services with React on the front.
               </p>
               <p>
                 I graduated from the University of Management and Technology with a BS in Computer Science
                 and a <span className="text-blue-400 font-medium">3.82 CGPA</span>, earning four merit awards
                 including the Dean&apos;s and Rector&apos;s Awards. My final year project,{" "}
-                <span className="text-blue-400 font-medium">Radisist</span> — AI-powered radiology
-                diagnostics — placed in the <span className="text-blue-400 font-medium">top 10 out of 160</span>{" "}
+                <span className="text-blue-400 font-medium">Radisist</span>, an AI radiology diagnostics
+                platform, placed in the <span className="text-blue-400 font-medium">top 10 out of 160</span>{" "}
                 projects. I also spent nearly two years as a Teaching Assistant for Deep Learning and
                 Theory of Automata.
               </p>
               <p>
-                Outside work I ship open source and publish models on Hugging Face — tools like{" "}
+                Outside work I ship open source and publish models on Hugging Face, tools like{" "}
                 <span className="text-blue-400 font-medium">DeepContext</span> (hierarchical memory for AI agents),{" "}
                 <span className="text-blue-400 font-medium">AgentTrace</span> (multi-agent observability), and{" "}
                 <span className="text-blue-400 font-medium">Specter AI</span> (privacy-first meeting copilot).

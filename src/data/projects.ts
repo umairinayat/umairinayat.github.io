@@ -19,25 +19,52 @@ export interface Project {
   highlight?: string;
 }
 
+export const categoryColors: Record<ProjectCategory, string> = {
+  research: "text-violet-400 bg-violet-500/10",
+  product: "text-cyan-400 bg-cyan-500/10",
+  opensource: "text-blue-400 bg-blue-500/10",
+  backend: "text-emerald-400 bg-emerald-500/10",
+  ml: "text-green-400 bg-green-500/10",
+  academic: "text-amber-400 bg-amber-500/10",
+};
+
+export const categoryLabels: Record<ProjectCategory, string> = {
+  research: "Research",
+  product: "Product",
+  opensource: "Open Source",
+  backend: "Backend",
+  ml: "ML / DL",
+  academic: "Academic",
+};
+
+export const categoryOrder: ProjectCategory[] = [
+  "product",
+  "opensource",
+  "backend",
+  "ml",
+  "research",
+  "academic",
+];
+
 export const projects: Project[] = [
   {
     id: "radisist",
-    title: "Radisist",
+    title: "Radisist: Medical Imaging AI Platform",
     description:
-      "Final year project — AI-powered radiology diagnostics that turn scans into fast, reliable reports, bridging imaging models with clinical expertise. Placed in the top 10 out of 160 FYP projects at UMT.",
-    tech: ["JavaScript", "Deep Learning", "Medical Imaging", "FastAPI"],
+      "Final year project. Trained a BiomedCLIP modality router on 14k images reaching 100% test accuracy, plus SMP UNet++ segmentation models hitting 95% accuracy and 88.5% Dice across 7 imaging modalities. Models published to Hugging Face behind a full-stack Django platform with REST endpoints and PostgreSQL-backed patient data pipelines.",
+    tech: ["PyTorch", "BiomedCLIP", "UNet++", "Django", "PostgreSQL"],
     category: "product",
     github: "https://github.com/umairinayat/Radisist",
     live: "https://radisist.com",
     featured: true,
-    highlight: "FYP — Top 10 of 160",
+    highlight: "FYP, Top 10 of 160",
   },
   {
     id: "deepcontext",
     title: "DeepContext",
     description:
-      "Hierarchical memory system for AI agents with knowledge graphs, hybrid retrieval (vector + keyword + graph), and Ebbinghaus forgetting-curve decay. Python/FastAPI backend with 188 tests and a React dashboard.",
-    tech: ["Python", "FastAPI", "React", "PostgreSQL", "LangChain"],
+      "PyPI-published agentic memory library with hierarchical concept graphs, BFS traversal, and hybrid RRF retrieval, with 179 tests, fully async, and adopted by external developers. Ships a FastAPI service and React dashboard.",
+    tech: ["Python", "FastAPI", "PostgreSQL", "React", "PyPI"],
     category: "opensource",
     github: "https://github.com/umairinayat/DeepContext",
     live: "https://umairinayat.github.io/DeepContext/",
@@ -69,7 +96,7 @@ export const projects: Project[] = [
     id: "agenttrace",
     title: "AgentTrace",
     description:
-      "Open-source observability platform for multi-agent AI systems — see exactly what your agents are doing: every step, every decision, every cost.",
+      "Open-source observability platform for multi-agent AI systems. See exactly what your agents are doing: every step, every decision, every cost.",
     tech: ["TypeScript", "React", "Node.js", "Observability"],
     category: "opensource",
     github: "https://github.com/umairinayat/AgentTrace",
@@ -79,8 +106,8 @@ export const projects: Project[] = [
     id: "sehat-guftagu",
     title: "Sehat Guftagu",
     description:
-      "AI-powered clinical interview platform that conducts medical interviews in Urdu and English, generates SOAP reports, and routes patients to doctors through an intelligent triage system.",
-    tech: ["TypeScript", "LLMs", "Speech", "Healthcare"],
+      "LLM-powered bilingual (Urdu/English) clinical web app using LangGraph multi-agent orchestration across 5 modular AI services for patient triage, symptom analysis, and report generation. Structured output parsing and entity extraction with PostgreSQL storage behind a clean FastAPI backend.",
+    tech: ["FastAPI", "LangGraph", "LLMs", "PostgreSQL", "Next.js"],
     category: "product",
     github: "https://github.com/umairinayat/Sehat_Guftagu",
     featured: true,
@@ -99,14 +126,14 @@ export const projects: Project[] = [
     id: "xdenseqnet",
     title: "XDenseQNet",
     description:
-      "Explainable quantum-enhanced DenseNet121 for monkeypox skin lesion classification — research combining quantum circuits with deep learning for medical image analysis.",
+      "Explainable quantum-enhanced DenseNet121 for monkeypox skin lesion classification, research combining quantum circuits with deep learning for medical image analysis.",
     tech: ["Python", "PyTorch", "Quantum ML", "DenseNet"],
     category: "research",
     github: "https://github.com/umairinayat/XDenseQNet",
     featured: true,
   },
 
-  // — Backend & full-stack —
+  // Backend & full-stack
   {
     id: "legal-assistance",
     title: "Legal Assistance Platform",
@@ -121,7 +148,7 @@ export const projects: Project[] = [
     id: "reelmatic",
     title: "Reelmatic",
     description:
-      "Full-stack SaaS that generates complete YouTube Shorts from a URL or idea — 9:16 MP4, SEO description, hashtags, and thumbnail.",
+      "Full-stack SaaS that generates complete YouTube Shorts from a URL or idea, producing a 9:16 MP4, SEO description, hashtags, and thumbnail.",
     tech: ["TypeScript", "Next.js", "FFmpeg", "LLMs"],
     category: "backend",
     github: "https://github.com/umairinayat/Reelmatic",
@@ -147,12 +174,12 @@ export const projects: Project[] = [
     featured: false,
   },
 
-  // — Agents, LLMs & GenAI —
+  // Agents, LLMs & GenAI
   {
     id: "cua-trajectories",
     title: "CUA Trajectories",
     description:
-      "End-to-end framework for recording, replaying, and validating Computer Use Agent trajectories — builds SFT-ready datasets from file, scripting, API, and browser workflows.",
+      "End-to-end framework for recording, replaying, and validating Computer Use Agent trajectories, building SFT-ready datasets from file, scripting, API, and browser workflows.",
     tech: ["Python", "Agents", "Datasets", "Automation"],
     category: "opensource",
     github: "https://github.com/umairinayat/cua-trajectories",
@@ -162,7 +189,7 @@ export const projects: Project[] = [
     id: "humanizer",
     title: "Humanizer",
     description:
-      "QLoRA fine-tuning pipeline for natural text generation — pulls human-written text from 5 Hugging Face datasets and trains a LoRA adapter on Llama 3.2 3B.",
+      "QLoRA fine-tuning pipeline for natural text generation that pulls human-written text from 5 Hugging Face datasets and trains a LoRA adapter on Llama 3.2 3B.",
     tech: ["Python", "PyTorch", "QLoRA", "Llama 3.2"],
     category: "ml",
     github: "https://github.com/umairinayat/humanizer",
@@ -182,7 +209,7 @@ export const projects: Project[] = [
     id: "ai-detection",
     title: "AI Detection",
     description:
-      "Multi-component AI text detection system inspired by GPTZero — GPT-2 perplexity, burstiness scoring, and a fine-tuned DeBERTa-v3 / Qwen2.5-3B classifier.",
+      "Multi-component AI text detection system inspired by GPTZero, combining GPT-2 perplexity, burstiness scoring, and a fine-tuned DeBERTa-v3 / Qwen2.5-3B classifier.",
     tech: ["Python", "DeBERTa", "Qwen2.5", "Transformers"],
     category: "ml",
     github: "https://github.com/umairinayat/AI-Detection",
@@ -202,11 +229,11 @@ export const projects: Project[] = [
     id: "document-intelligence",
     title: "Document Intelligence",
     description:
-      "Multilingual document understanding with translation, NER, sentiment analysis, and RAG-based Q&A.",
-    tech: ["Python", "NLP", "RAG", "Translation"],
-    category: "ml",
+      "Scalable RAG pipeline with multi-source document ingestion (PDF, DOCX, HTML, images) and semantic search over vector embeddings, combining dense and sparse hybrid retrieval. Tuned with chunking strategies, re-ranking, and query augmentation, containerized for reproducible ML-ready deployment.",
+    tech: ["FastAPI", "RAG", "PostgreSQL", "MongoDB", "Docker"],
+    category: "backend",
     github: "https://github.com/umairinayat/document-intelligence",
-    featured: false,
+    featured: true,
   },
   {
     id: "codet5-docstring",
@@ -229,12 +256,12 @@ export const projects: Project[] = [
     featured: false,
   },
 
-  // — Computer vision & applied ML —
+  // Computer vision & applied ML
   {
     id: "emotiease",
     title: "EmotiEase",
     description:
-      "Mental health mobile app with a personalized AI chatbot — LLaMA 2 fine-tuned on therapist-client data and quantized for efficient mobile deployment.",
+      "Mental health mobile app with a personalized AI chatbot. LLaMA 2 fine-tuned on therapist-client data and quantized for efficient mobile deployment.",
     tech: ["Flutter", "Python", "FastAPI", "LLaMA 2", "Azure"],
     category: "ml",
     github: "https://github.com/umairinayat/Emotiease",
@@ -296,8 +323,8 @@ export const projects: Project[] = [
     id: "silver-sentiment",
     title: "Silver Sentiment",
     description:
-      "Financial news sentiment pipeline scoring 500+ daily articles with FinBERT, tracking macro forces (DXY, yields, oil, VIX) into a net silver signal on a Streamlit dashboard.",
-    tech: ["Python", "FinBERT", "Streamlit", "NLP"],
+      "FinBERT-powered financial sentiment pipeline ingesting 500+ articles per day from 18 sources, with a multi-signal weighted macro scoring system (DXY, yields, oil, VIX) and entity-level aggregation. Real-time news feeds a live gold and silver calculation surfaced on a Streamlit dashboard.",
+    tech: ["FinBERT", "Flask", "SQLite", "Streamlit"],
     category: "ml",
     github: "https://github.com/umairinayat/silver-sentiment",
     featured: false,
@@ -306,7 +333,7 @@ export const projects: Project[] = [
     id: "cuda-100-days",
     title: "CUDA 100 Days",
     description:
-      "GPU kernel programming challenge — writing CUDA kernels from scratch to build deep understanding of GPU computing.",
+      "GPU kernel programming challenge. Writing CUDA kernels from scratch to build deep understanding of GPU computing.",
     tech: ["CUDA", "C++", "GPU Programming"],
     category: "ml",
     github: "https://github.com/umairinayat/cuda-100-days",
@@ -323,7 +350,7 @@ export const projects: Project[] = [
     featured: false,
   },
 
-  // — Academic —
+  // Academic
   {
     id: "minilangpp",
     title: "MiniLang++ Compiler",
@@ -339,7 +366,7 @@ export const projects: Project[] = [
     id: "transformer-from-scratch",
     title: "Transformer from Scratch",
     description:
-      "PyTorch Transformer built from first principles — scaled dot-product attention, multi-head attention, positional encoding, and the full encoder-decoder stack.",
+      "PyTorch Transformer built from first principles: scaled dot-product attention, multi-head attention, positional encoding, and the full encoder-decoder stack.",
     tech: ["Python", "PyTorch", "Transformers"],
     category: "academic",
     github: "https://github.com/umairinayat/Transformer-From-Scratch-PyTorch",

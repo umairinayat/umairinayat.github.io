@@ -16,7 +16,7 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Umair Inayat | AI & Backend Full-Stack Engineer",
   description:
-    "Portfolio of Umair Inayat — AI Full Stack Engineer at A'sTechware. Backend systems, RAG pipelines, agentic workflows, and applied ML across 50+ repositories and published Hugging Face models.",
+    "Portfolio of Umair Inayat, AI Full Stack Engineer at A'sTechware. Backend systems, RAG pipelines, agentic workflows, and applied ML across 50+ repositories and published Hugging Face models.",
   keywords: [
     "Umair Inayat",
     "AI Full Stack Engineer",

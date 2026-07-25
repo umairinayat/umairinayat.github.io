@@ -10,15 +10,15 @@ export const timelineItems: TimelineItem[] = [
   {
     title: "AI Full Stack Engineer",
     organization: "A'sTechware",
-    period: "Jul 2026 — Present",
+    period: "Jul 2026 - Present",
     description:
-      "Building AI-powered applications, backend systems, and automation platforms for production use. Designing backends and APIs in Node.js and Ruby on Rails with React on the frontend, and integrating LLMs and GenAI into real business workflows — prompt engineering, RAG pipelines, agentic workflows, and vector databases.",
+      "Building AI-powered applications, backend systems, and automation platforms for production use. Designing backends and APIs in Node.js and Ruby on Rails with React on the frontend, and integrating LLMs and GenAI into real business workflows: prompt engineering, RAG pipelines, agentic workflows, and vector databases.",
     type: "experience",
   },
   {
     title: "Teaching Assistant",
     organization: "University of Management and Technology",
-    period: "Oct 2025 — Jul 2026",
+    period: "Oct 2025 - Jul 2026",
     description:
       "TA for Deep Learning and Theory of Automata. Assisted with labs in Python, PyTorch, and TensorFlow, conducted graded assessments, and gave one-on-one guidance on neural networks and automata design.",
     type: "experience",
@@ -26,7 +26,7 @@ export const timelineItems: TimelineItem[] = [
   {
     title: "AI/ML Intern",
     organization: "Texense",
-    period: "Jul 2025 — Sep 2025",
+    period: "Jul 2025 - Sep 2025",
     description:
       "Selected for the Texense Summer Internship Program 2025. Contributed to production-level AI/ML solutions under industry mentorship, focusing on model development, optimization, and deployment.",
     type: "experience",
@@ -34,7 +34,7 @@ export const timelineItems: TimelineItem[] = [
   {
     title: "Teaching Assistant",
     organization: "University of Management and Technology",
-    period: "Mar 2024 — Oct 2025",
+    period: "Mar 2024 - Oct 2025",
     description:
       "Assisted in teaching OOP, Data Structures, Database Systems, ML/DL, and Operating Systems. Mentored students in complex programming concepts.",
     type: "experience",
@@ -42,14 +42,14 @@ export const timelineItems: TimelineItem[] = [
   {
     title: "Peer Mentor",
     organization: "University of Management and Technology",
-    period: "Nov 2023 — Feb 2024",
+    period: "Nov 2023 - Feb 2024",
     description: "Peer tutor for Programming Fundamentals in Fall 2023.",
     type: "experience",
   },
   {
-    title: "BS Computer Science — Graduated",
+    title: "BS Computer Science, Graduated",
     organization: "University of Management and Technology",
-    period: "2022 — 2026",
+    period: "2022 - 2026",
     description:
       "Graduated with a 3.82/4.0 CGPA and four merit awards, including the Dean's Award and the Rector's Award for a 4.0 semester. Final year project Radisist placed in the top 10 out of 160 projects. Coursework: ML/DL, NLP, Data Structures, Software Engineering, Databases, OS.",
     type: "education",
@@ -57,14 +57,14 @@ export const timelineItems: TimelineItem[] = [
   {
     title: "Pre-Engineering",
     organization: "Punjab College of Engineering & Technology",
-    period: "2020 — 2022",
+    period: "2020 - 2022",
     description: "High school diploma with Grade A in Pre-Engineering.",
     type: "education",
   },
   {
     title: "Beta Microsoft Student Ambassador",
     organization: "Microsoft",
-    period: "Jan 2024 — Dec 2025",
+    period: "Jan 2024 - Dec 2025",
     description:
       "Global campus leader helping create tech communities and share technical knowledge. Organized the Connect Lahore MLSA Summit uniting 15 universities.",
     type: "leadership",
@@ -79,7 +79,7 @@ export const timelineItems: TimelineItem[] = [
   },
   {
     title: "AI/ML Team Lead",
-    organization: "Google Developer Group on Campus — UMT",
+    organization: "Google Developer Group on Campus, UMT",
     period: "2026",
     description:
       "Led the AI/ML team, helping students understand, build, and apply machine learning beyond theory.",
