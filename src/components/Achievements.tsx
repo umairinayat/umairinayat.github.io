@@ -21,7 +21,7 @@ export function Achievements() {
             <div>
               <div className="flex items-center gap-2 mb-6">
                 <Trophy className="w-5 h-5 text-violet-400" />
-                <h3 className="text-lg font-bold">Competitions</h3>
+                <h3 className="text-lg font-bold">Competitions & Rankings</h3>
               </div>
               <div className="space-y-4">
                 {competitions.map((comp) => (
@@ -30,7 +30,7 @@ export function Achievements() {
                     className="border border-[var(--surface-border)] rounded-xl p-5 bg-[var(--card-bg)] hover:border-violet-500/30 transition-colors"
                   >
                     <div className="flex items-center gap-4">
-                      <div className="text-3xl font-extrabold text-amber-400">
+                      <div className="text-2xl font-extrabold text-amber-400 shrink-0 whitespace-nowrap">
                         {comp.position}
                       </div>
                       <div>
@@ -56,7 +56,7 @@ export function Achievements() {
                 <div className="grid grid-cols-2 gap-3">
                   {awards.map((award) => (
                     <div
-                      key={award.title}
+                      key={`${award.title}-${award.subtitle}`}
                       className="border border-[var(--surface-border)] rounded-lg p-4 bg-[var(--card-bg)] hover:border-blue-500/30 transition-colors"
                     >
                       <h4 className="font-bold text-sm">{award.title}</h4>

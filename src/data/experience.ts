@@ -8,31 +8,35 @@ export interface TimelineItem {
 
 export const timelineItems: TimelineItem[] = [
   {
-    title: "Computer Vision Engineer",
-    organization: "Startup",
-    period: "2026 — Present",
-    description: "Building production computer vision systems and AI pipelines at a fast-paced startup.",
+    title: "AI Full Stack Engineer",
+    organization: "A'sTechware",
+    period: "Jul 2026 — Present",
+    description:
+      "Building AI-powered applications, backend systems, and automation platforms for production use. Designing backends and APIs in Node.js and Ruby on Rails with React on the frontend, and integrating LLMs and GenAI into real business workflows — prompt engineering, RAG pipelines, agentic workflows, and vector databases.",
     type: "experience",
   },
   {
     title: "Teaching Assistant",
     organization: "University of Management and Technology",
-    period: "Oct 2025 — Present",
-    description: "TA for Deep Learning and Theory of Automata. Assisting with labs in Python, PyTorch, and TensorFlow. Conducting graded assessments and one-on-one guidance for 100+ students.",
+    period: "Oct 2025 — Jul 2026",
+    description:
+      "TA for Deep Learning and Theory of Automata. Assisted with labs in Python, PyTorch, and TensorFlow, conducted graded assessments, and gave one-on-one guidance on neural networks and automata design.",
     type: "experience",
   },
   {
     title: "AI/ML Intern",
     organization: "Texense",
     period: "Jul 2025 — Sep 2025",
-    description: "Contributed to production-level AI/ML solutions. Worked on model development, optimization, and deployment in a startup environment.",
+    description:
+      "Selected for the Texense Summer Internship Program 2025. Contributed to production-level AI/ML solutions under industry mentorship, focusing on model development, optimization, and deployment.",
     type: "experience",
   },
   {
     title: "Teaching Assistant",
     organization: "University of Management and Technology",
     period: "Mar 2024 — Oct 2025",
-    description: "Assisted in teaching OOP, Data Structures, Database Systems, ML/DL, and Operating Systems. Mentored students in complex programming concepts.",
+    description:
+      "Assisted in teaching OOP, Data Structures, Database Systems, ML/DL, and Operating Systems. Mentored students in complex programming concepts.",
     type: "experience",
   },
   {
@@ -43,10 +47,11 @@ export const timelineItems: TimelineItem[] = [
     type: "experience",
   },
   {
-    title: "BS Computer Science",
+    title: "BS Computer Science — Graduated",
     organization: "University of Management and Technology",
     period: "2022 — 2026",
-    description: "GPA: 3.82/4.0. Dean's Award (Fall 2023), Rector's Award (Fall 2024, 4.0 GPA), Merit Award (Spring 2025). Coursework: ML/DL, NLP, Data Structures, SE, Database, OS.",
+    description:
+      "Graduated with a 3.82/4.0 CGPA and four merit awards, including the Dean's Award and the Rector's Award for a 4.0 semester. Final year project Radisist placed in the top 10 out of 160 projects. Coursework: ML/DL, NLP, Data Structures, Software Engineering, Databases, OS.",
     type: "education",
   },
   {
@@ -60,28 +65,32 @@ export const timelineItems: TimelineItem[] = [
     title: "Beta Microsoft Student Ambassador",
     organization: "Microsoft",
     period: "Jan 2024 — Dec 2025",
-    description: "Global campus leader helping create tech communities and share technical knowledge. Organized Connect Lahore MLSA Summit uniting 15 universities.",
+    description:
+      "Global campus leader helping create tech communities and share technical knowledge. Organized the Connect Lahore MLSA Summit uniting 15 universities.",
     type: "leadership",
   },
   {
     title: "Strategy Co-Lead",
     organization: "MLSA Lahore",
     period: "2025",
-    description: "Driving impactful initiatives and creating experiences as Strategy Co-Lead at Microsoft Learn Student Ambassadors Lahore chapter.",
+    description:
+      "Drove initiatives and community experiences as Strategy Co-Lead at the Microsoft Learn Student Ambassadors Lahore chapter.",
     type: "leadership",
   },
   {
     title: "AI/ML Team Lead",
     organization: "Google Developer Group on Campus — UMT",
     period: "2026",
-    description: "Leading the AI/ML team helping students understand, build, and apply machine learning beyond theory.",
+    description:
+      "Led the AI/ML team, helping students understand, build, and apply machine learning beyond theory.",
     type: "leadership",
   },
   {
     title: "Z.ai for Startups Program",
     organization: "Z.ai",
     period: "2026",
-    description: "Accepted into Z.ai for Startups with DeepContext. Receiving dedicated technical support, priority API access, and early model access.",
+    description:
+      "Accepted into Z.ai for Startups with DeepContext. Receiving dedicated technical support, priority API access, and early model access.",
     type: "leadership",
   },
 ];

@@ -19,8 +19,8 @@ export function Contact() {
             Let&apos;s Build Something Together
           </h2>
           <p className="text-[var(--muted)] mb-10 max-w-lg mx-auto">
-            Open for CV/ML engineering roles, research collaborations, and open-source projects.
-            Feel free to reach out!
+            Open to backend, AI, and GenAI engineering work, research collaborations, and
+            open-source projects. Feel free to reach out!
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

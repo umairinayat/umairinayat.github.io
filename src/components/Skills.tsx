@@ -23,6 +23,12 @@ const colorMap = {
     title: "text-cyan-400",
     tag: "bg-cyan-500/10 text-cyan-300",
   },
+  emerald: {
+    bg: "bg-emerald-500/5",
+    border: "border-emerald-500/15 hover:border-emerald-500/40",
+    title: "text-emerald-400",
+    tag: "bg-emerald-500/10 text-emerald-300",
+  },
 };
 
 export function Skills() {
@@ -32,10 +38,10 @@ export function Skills() {
         <SectionHeading
           label="Tech Stack"
           title="Technical Skills"
-          subtitle="Technologies and tools I work with daily"
+          subtitle="Backend, GenAI, and ML technologies I work with daily"
         />
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {skillCategories.map((category, i) => {
             const colors = colorMap[category.color];
             return (

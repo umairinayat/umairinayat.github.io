@@ -12,6 +12,7 @@ const navLinks = [
   { label: "Experience", href: "#experience" },
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
+  { label: "Models", href: "#huggingface" },
   { label: "Achievements", href: "#achievements" },
   { label: "Contact", href: "#contact" },
 ];
@@ -53,7 +54,7 @@ export function Navbar() {
             UI<span className="text-violet-500">.</span>
           </a>
 
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-6">
             {navLinks.map((link) => (
               <a
                 key={link.href}
@@ -74,14 +75,14 @@ export function Navbar() {
             <a
               href={siteConfig.resumePath}
               download
-              className="hidden md:flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-gradient-to-r from-violet-500 to-blue-500 rounded-lg hover:opacity-90 transition-opacity"
+              className="hidden sm:flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-gradient-to-r from-violet-500 to-blue-500 rounded-lg hover:opacity-90 transition-opacity"
             >
               <Download className="w-3.5 h-3.5" />
               Resume
             </a>
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="md:hidden w-9 h-9 flex items-center justify-center"
+              className="lg:hidden w-9 h-9 flex items-center justify-center"
               aria-label="Toggle menu"
             >
               {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -97,7 +98,7 @@ export function Navbar() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/50 z-40 md:hidden"
+              className="fixed inset-0 bg-black/50 z-40 lg:hidden"
               onClick={() => setIsOpen(false)}
             />
             <motion.div
@@ -105,7 +106,7 @@ export function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed top-0 right-0 bottom-0 w-72 bg-[var(--background)] border-l border-[var(--surface-border)] z-50 md:hidden p-6 pt-20"
+              className="fixed top-0 right-0 bottom-0 w-72 bg-[var(--background)] border-l border-[var(--surface-border)] z-50 lg:hidden p-6 pt-20"
             >
               <div className="flex flex-col gap-4">
                 {navLinks.map((link) => (

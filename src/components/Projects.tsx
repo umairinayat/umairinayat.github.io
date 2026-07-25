@@ -13,6 +13,7 @@ const filters: { key: ProjectCategory | "all"; label: string }[] = [
   { key: "research", label: "Research" },
   { key: "product", label: "Products" },
   { key: "opensource", label: "Open Source" },
+  { key: "backend", label: "Backend" },
   { key: "ml", label: "ML / DL" },
   { key: "academic", label: "Academic" },
 ];
@@ -21,6 +22,7 @@ const categoryColors: Record<ProjectCategory, string> = {
   research: "text-violet-400 bg-violet-500/10",
   product: "text-cyan-400 bg-cyan-500/10",
   opensource: "text-blue-400 bg-blue-500/10",
+  backend: "text-emerald-400 bg-emerald-500/10",
   ml: "text-green-400 bg-green-500/10",
   academic: "text-amber-400 bg-amber-500/10",
 };
@@ -29,6 +31,7 @@ const categoryLabels: Record<ProjectCategory, string> = {
   research: "Research",
   product: "Product",
   opensource: "Open Source",
+  backend: "Backend",
   ml: "ML / DL",
   academic: "Academic",
 };
@@ -47,7 +50,7 @@ export function Projects() {
         <SectionHeading
           label="Portfolio"
           title="Featured Projects"
-          subtitle="A curated selection from 43+ projects spanning research, products, and open source"
+          subtitle="A curated selection from 50+ repositories spanning products, backend systems, open source, and research"
         />
 
         <ScrollReveal>
@@ -85,11 +88,18 @@ export function Projects() {
                     className="group relative bg-gradient-to-br from-violet-500/5 to-blue-500/5 border border-violet-500/15 hover:border-violet-500/40 rounded-2xl p-6 transition-all"
                   >
                     <div className="flex justify-between items-start mb-3">
-                      <span
-                        className={`text-xs px-2.5 py-1 rounded-md ${categoryColors[project.category]}`}
-                      >
-                        {categoryLabels[project.category]}
-                      </span>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span
+                          className={`text-xs px-2.5 py-1 rounded-md ${categoryColors[project.category]}`}
+                        >
+                          {categoryLabels[project.category]}
+                        </span>
+                        {project.highlight && (
+                          <span className="text-xs px-2.5 py-1 rounded-md border border-amber-500/30 bg-amber-500/10 text-amber-400">
+                            {project.highlight}
+                          </span>
+                        )}
+                      </div>
                       <div className="flex gap-2">
                         <a
                           href={project.github}

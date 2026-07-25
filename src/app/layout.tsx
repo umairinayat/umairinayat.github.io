@@ -14,25 +14,28 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Umair Inayat | Computer Vision Engineer & AI Researcher",
+  title: "Umair Inayat | AI & Backend Full-Stack Engineer",
   description:
-    "Portfolio of Umair Inayat — Computer Vision Engineer & AI Researcher specializing in PyTorch, LLMs, RAG systems, and production AI. 43+ projects, competition placements, and open-source contributions.",
+    "Portfolio of Umair Inayat — AI Full Stack Engineer at A'sTechware. Backend systems, RAG pipelines, agentic workflows, and applied ML across 50+ repositories and published Hugging Face models.",
   keywords: [
     "Umair Inayat",
-    "Computer Vision Engineer",
-    "AI Researcher",
+    "AI Full Stack Engineer",
+    "Backend Engineer",
+    "Generative AI",
+    "RAG",
+    "AI Agents",
     "Machine Learning",
     "PyTorch",
-    "Deep Learning",
+    "Computer Vision",
     "NLP",
     "LLMs",
     "Portfolio",
   ],
   authors: [{ name: "Umair Inayat" }],
   openGraph: {
-    title: "Umair Inayat | Computer Vision Engineer & AI Researcher",
+    title: "Umair Inayat | AI & Backend Full-Stack Engineer",
     description:
-      "Building production AI systems at the edge. 43+ projects in CV, NLP, LLMs, and full-stack AI.",
+      "Backend, AI, and GenAI engineer at A'sTechware. 50+ repositories across RAG systems, AI agents, computer vision, and applied ML research.",
     url: "https://umairinayat.github.io",
     siteName: "Umair Inayat Portfolio",
     locale: "en_US",
@@ -40,9 +43,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Umair Inayat | CV Engineer & AI Researcher",
+    title: "Umair Inayat | AI & Backend Full-Stack Engineer",
     description:
-      "Building production AI systems at the edge. 43+ projects in CV, NLP, LLMs.",
+      "Backend, AI, and GenAI engineer at A'sTechware. RAG systems, AI agents, computer vision, and applied ML.",
     creator: "@umairianyat",
   },
   robots: {
@@ -56,8 +59,8 @@ const jsonLd = {
   "@type": "Person",
   name: "Umair Inayat",
   url: "https://umairinayat.github.io",
-  jobTitle: "Computer Vision Engineer",
-  worksFor: { "@type": "Organization", name: "Startup" },
+  jobTitle: "AI Full Stack Engineer",
+  worksFor: { "@type": "Organization", name: "A'sTechware" },
   alumniOf: {
     "@type": "EducationalOrganization",
     name: "University of Management and Technology",
@@ -65,15 +68,20 @@ const jsonLd = {
   sameAs: [
     "https://github.com/umairinayat",
     "https://www.linkedin.com/in/umairinayat/",
+    "https://huggingface.co/umairinayat",
     "https://x.com/umairianyat",
     "https://www.kaggle.com/umairinayat",
   ],
   knowsAbout: [
+    "Backend Development",
+    "Generative AI",
+    "Retrieval-Augmented Generation",
+    "AI Agents",
+    "Large Language Models",
     "Computer Vision",
     "Machine Learning",
     "Deep Learning",
     "Natural Language Processing",
-    "Large Language Models",
     "PyTorch",
   ],
 };

@@ -1,4 +1,10 @@
-import { GithubIcon, LinkedinIcon, TwitterIcon, KaggleIcon } from "./ui/SocialIcons";
+import {
+  GithubIcon,
+  LinkedinIcon,
+  TwitterIcon,
+  KaggleIcon,
+  HuggingFaceIcon,
+} from "./ui/SocialIcons";
 import { siteConfig } from "@/data/siteConfig";
 
 export function Footer() {
@@ -13,6 +19,11 @@ export function Footer() {
             { href: siteConfig.social.github, icon: GithubIcon, label: "GitHub" },
             { href: siteConfig.social.linkedin, icon: LinkedinIcon, label: "LinkedIn" },
             { href: siteConfig.social.twitter, icon: TwitterIcon, label: "X" },
+            {
+              href: siteConfig.social.huggingface,
+              icon: HuggingFaceIcon,
+              label: "Hugging Face",
+            },
             { href: siteConfig.social.kaggle, icon: KaggleIcon, label: "Kaggle" },
           ].map(({ href, icon: Icon, label }) => (
             <a

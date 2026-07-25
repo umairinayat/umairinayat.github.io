@@ -5,10 +5,12 @@ import { ScrollReveal } from "./ui/ScrollReveal";
 import { SectionHeading } from "./ui/SectionHeading";
 
 const focusAreas = [
+  "Backend Engineering",
+  "LLMs & GenAI",
+  "RAG Systems",
+  "Agentic Workflows",
   "Computer Vision",
   "NLP",
-  "LLMs",
-  "RAG Systems",
   "Deep Learning",
   "Explainable AI",
 ];
@@ -19,28 +21,35 @@ export function About() {
       <div className="max-w-6xl mx-auto px-6">
         <SectionHeading
           label="About Me"
-          title="Building AI That Works in the Real World"
+          title="Backend Systems With AI at the Core"
         />
 
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <ScrollReveal>
             <div className="space-y-5 text-[var(--muted)] leading-relaxed">
               <p>
-                I&apos;m a <span className="text-violet-400 font-medium">Computer Vision Engineer</span> at
-                a startup, where I build production AI systems that solve real-world problems. My work spans
-                the full pipeline — from research and model development to deployment and optimization.
+                I&apos;m an <span className="text-violet-400 font-medium">AI Full Stack Engineer</span> at{" "}
+                <span className="text-violet-400 font-medium">A&apos;sTechware</span>, where I build backend
+                systems, APIs, and automation platforms with LLMs and GenAI wired into real business
+                workflows — RAG pipelines, agentic workflows, and vector search behind Node.js and Ruby on
+                Rails services with React on the front.
               </p>
               <p>
-                Currently pursuing my BS in Computer Science at the University of Management and Technology
-                with a 3.82 GPA, I&apos;ve been recognized with the Dean&apos;s Award and Rector&apos;s Award for
-                academic excellence. I also serve as a Teaching Assistant for Deep Learning and Automata courses.
+                I graduated from the University of Management and Technology with a BS in Computer Science
+                and a <span className="text-blue-400 font-medium">3.82 CGPA</span>, earning four merit awards
+                including the Dean&apos;s and Rector&apos;s Awards. My final year project,{" "}
+                <span className="text-blue-400 font-medium">Radisist</span> — AI-powered radiology
+                diagnostics — placed in the <span className="text-blue-400 font-medium">top 10 out of 160</span>{" "}
+                projects. I also spent nearly two years as a Teaching Assistant for Deep Learning and
+                Theory of Automata.
               </p>
               <p>
-                Beyond my day job, I&apos;m an active open-source contributor building tools like{" "}
-                <span className="text-blue-400 font-medium">DeepContext</span> (hierarchical memory for AI agents)
-                and <span className="text-blue-400 font-medium">AgentTrace</span> (observability for multi-agent systems).
-                I lead the AI/ML team at Google Developer Group on Campus UMT and served as a Beta Microsoft
-                Student Ambassador organizing tech summits across 15 universities.
+                Outside work I ship open source and publish models on Hugging Face — tools like{" "}
+                <span className="text-blue-400 font-medium">DeepContext</span> (hierarchical memory for AI agents),{" "}
+                <span className="text-blue-400 font-medium">AgentTrace</span> (multi-agent observability), and{" "}
+                <span className="text-blue-400 font-medium">Specter AI</span> (privacy-first meeting copilot).
+                I led the AI/ML team at Google Developer Group on Campus UMT and served as a Beta Microsoft
+                Student Ambassador, organizing tech summits across 15 universities.
               </p>
 
               <div className="flex flex-wrap gap-2 pt-2">

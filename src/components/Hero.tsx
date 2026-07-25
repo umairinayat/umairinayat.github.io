@@ -2,7 +2,13 @@
 
 import { motion } from "framer-motion";
 import { GradientOrbs } from "./ui/GradientOrbs";
-import { GithubIcon, LinkedinIcon, TwitterIcon, KaggleIcon } from "./ui/SocialIcons";
+import {
+  GithubIcon,
+  LinkedinIcon,
+  TwitterIcon,
+  KaggleIcon,
+  HuggingFaceIcon,
+} from "./ui/SocialIcons";
 import { siteConfig } from "@/data/siteConfig";
 
 const container = {
@@ -35,7 +41,7 @@ export function Hero() {
         <motion.div variants={item}>
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium border border-violet-500/30 bg-violet-500/10 text-violet-400 mb-8">
             <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-            Available for Opportunities
+            AI Full Stack Engineer @ A&apos;sTechware
           </span>
         </motion.div>
 
@@ -92,6 +98,11 @@ export function Hero() {
             { href: siteConfig.social.github, icon: GithubIcon, label: "GitHub" },
             { href: siteConfig.social.linkedin, icon: LinkedinIcon, label: "LinkedIn" },
             { href: siteConfig.social.twitter, icon: TwitterIcon, label: "X / Twitter" },
+            {
+              href: siteConfig.social.huggingface,
+              icon: HuggingFaceIcon,
+              label: "Hugging Face",
+            },
             { href: siteConfig.social.kaggle, icon: KaggleIcon, label: "Kaggle" },
           ].map(({ href, icon: Icon, label }) => (
             <a

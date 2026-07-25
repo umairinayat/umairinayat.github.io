@@ -22,6 +22,14 @@ export function TwitterIcon({ className = "w-4 h-4" }: { className?: string }) {
   );
 }
 
+export function HuggingFaceIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 1.5A10.5 10.5 0 1 0 22.5 12 10.51 10.51 0 0 0 12 1.5Zm0 1.5a9 9 0 1 1-9 9 9.01 9.01 0 0 1 9-9ZM8.65 8.4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Zm6.7 0a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4ZM7.3 13.35h9.4a.75.75 0 0 1 .74.87A5.55 5.55 0 0 1 12 18.6a5.55 5.55 0 0 1-5.44-4.38.75.75 0 0 1 .74-.87Zm1.02 1.5a4.05 4.05 0 0 0 7.36 0Z" />
+    </svg>
+  );
+}
+
 export function KaggleIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="currentColor">

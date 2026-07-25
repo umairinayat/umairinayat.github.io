@@ -1,8 +1,8 @@
 export const siteConfig = {
   name: "Umair Inayat",
-  title: "Computer Vision Engineer & AI Researcher",
+  title: "AI & Backend Full-Stack Engineer",
   description:
-    "Building production AI systems at the edge. Specializing in computer vision, NLP, and large language models with 43+ projects shipped.",
+    "Backend, AI, and GenAI engineer at A'sTechware. I build production LLM systems — RAG pipelines, agentic workflows, and the APIs behind them — alongside computer vision and applied ML research.",
   email: "umairinayat975@gmail.com",
   location: "Lahore, Pakistan",
   resumePath: "/Umair_Resume.pdf",
@@ -11,12 +11,13 @@ export const siteConfig = {
     linkedin: "https://www.linkedin.com/in/umairinayat/",
     twitter: "https://x.com/umairianyat",
     kaggle: "https://www.kaggle.com/umairinayat",
+    huggingface: "https://huggingface.co/umairinayat",
   },
   stats: [
-    { label: "Projects", value: 43, suffix: "+" },
-    { label: "GPA", value: 3.82, decimals: 2 },
+    { label: "Repositories", value: 50, suffix: "+" },
+    { label: "Final GPA", value: 3.82, decimals: 2 },
     { label: "LinkedIn", value: 8, suffix: "K+" },
-    { label: "Competitions", value: 2 },
-    { label: "Merit Awards", value: 3 },
+    { label: "HF Artifacts", value: 13 },
+    { label: "Merit Awards", value: 4 },
   ],
 };
