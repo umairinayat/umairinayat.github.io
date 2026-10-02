@@ -1,8 +1,8 @@
 export const siteConfig = {
   name: "Umair Inayat",
-  title: "AI & Backend Full-Stack Engineer",
+  title: "Agentic AI Engineer",
   description:
-    "Backend, AI, and GenAI engineer at A'sTechware. I build production LLM systems, RAG pipelines, agentic workflows, and the APIs behind them, alongside computer vision and applied ML research.",
+    "Agentic AI Engineer @ Spark AI working across the full stack: autonomous multi-agent systems and LLM automation, backend APIs and RAG pipelines, plus deep learning and computer vision from training to production.",
   email: "umairinayat975@gmail.com",
   location: "Lahore, Pakistan",
   resumePath: "/Umair_Resume.pdf",

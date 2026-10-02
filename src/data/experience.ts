@@ -1,6 +1,8 @@
 export interface TimelineItem {
   title: string;
   organization: string;
+  organizationUrl?: string;
+  logo?: string;
   period: string;
   description: string;
   type: "experience" | "education" | "leadership";
@@ -8,11 +10,21 @@ export interface TimelineItem {
 
 export const timelineItems: TimelineItem[] = [
   {
+    title: "Agentic AI Engineer",
+    organization: "Spark AI — Dubai, UAE",
+    organizationUrl: "https://sparkai.ae/",
+    logo: "/images/spark-ai-logo.png",
+    period: "Sep 2026 - Present",
+    description:
+      "Designing and building autonomous AI agents and LLM-powered automation for real-world businesses at Spark AI, a Dubai-based AI automation and consulting agency. Architecting multi-step agent orchestration with n8n, LangGraph, and Claude/OpenAI APIs, CRM-integrated lead qualification agents, RAG pipelines, computer vision extensions for document/image tasks, and Slack/CRM human-in-the-loop escalation flows. Owning the agent lifecycle end-to-end: prototyping, testing, deployment, and monitoring.",
+    type: "experience",
+  },
+  {
     title: "AI Full Stack Engineer",
     organization: "A'sTechware",
-    period: "Jul 2026 - Present",
+    period: "Jan 2026 - Aug 2026",
     description:
-      "Building AI-powered applications, backend systems, and automation platforms for production use. Designing backends and APIs in Node.js and Ruby on Rails with React on the frontend, and integrating LLMs and GenAI into real business workflows: prompt engineering, RAG pipelines, agentic workflows, and vector databases.",
+      "Built AI-powered applications, backend systems, and automation platforms for production use. Designed backends and APIs in Node.js and Ruby on Rails with React on the frontend, and integrated LLMs and GenAI into real business workflows: prompt engineering, RAG pipelines, agentic workflows, and vector databases.",
     type: "experience",
   },
   {

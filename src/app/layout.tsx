@@ -14,12 +14,13 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Umair Inayat | AI & Backend Full-Stack Engineer",
+  title: "Umair Inayat | Agentic AI Engineer",
   description:
-    "Portfolio of Umair Inayat, AI Full Stack Engineer at A'sTechware. Backend systems, RAG pipelines, agentic workflows, and applied ML across 50+ repositories and published Hugging Face models.",
+    "Portfolio of Umair Inayat, Agentic AI Engineer at Spark AI. Autonomous multi-agent systems, LLM automation, RAG pipelines, and applied ML across 50+ repositories and published Hugging Face models.",
   keywords: [
     "Umair Inayat",
-    "AI Full Stack Engineer",
+    "Agentic AI Engineer",
+    "AI Engineer",
     "Backend Engineer",
     "Generative AI",
     "RAG",
@@ -33,9 +34,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Umair Inayat" }],
   openGraph: {
-    title: "Umair Inayat | AI & Backend Full-Stack Engineer",
+    title: "Umair Inayat | Agentic AI Engineer",
     description:
-      "Backend, AI, and GenAI engineer at A'sTechware. 50+ repositories across RAG systems, AI agents, computer vision, and applied ML research.",
+      "Agentic AI Engineer at Spark AI. 50+ repositories across multi-agent systems, RAG pipelines, computer vision, and applied ML research.",
     url: "https://umairinayat.github.io",
     siteName: "Umair Inayat Portfolio",
     locale: "en_US",
@@ -43,9 +44,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Umair Inayat | AI & Backend Full-Stack Engineer",
+    title: "Umair Inayat | Agentic AI Engineer",
     description:
-      "Backend, AI, and GenAI engineer at A'sTechware. RAG systems, AI agents, computer vision, and applied ML.",
+      "Agentic AI Engineer at Spark AI. Multi-agent systems, RAG pipelines, computer vision, and applied ML.",
     creator: "@umairianyat",
   },
   robots: {
@@ -59,8 +60,8 @@ const jsonLd = {
   "@type": "Person",
   name: "Umair Inayat",
   url: "https://umairinayat.github.io",
-  jobTitle: "AI Full Stack Engineer",
-  worksFor: { "@type": "Organization", name: "A'sTechware" },
+  jobTitle: "Agentic AI Engineer",
+  worksFor: { "@type": "Organization", name: "Spark AI" },
   alumniOf: {
     "@type": "EducationalOrganization",
     name: "University of Management and Technology",
@@ -73,6 +74,8 @@ const jsonLd = {
     "https://www.kaggle.com/umairinayat",
   ],
   knowsAbout: [
+    "Agentic AI",
+    "AI Agent Orchestration",
     "Backend Development",
     "Generative AI",
     "Retrieval-Augmented Generation",

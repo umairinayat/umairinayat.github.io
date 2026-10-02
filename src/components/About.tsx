@@ -5,6 +5,7 @@ import { ScrollReveal } from "./ui/ScrollReveal";
 import { SectionHeading } from "./ui/SectionHeading";
 
 const focusAreas = [
+  "Agentic AI",
   "Backend Engineering",
   "LLMs & GenAI",
   "RAG Systems",
@@ -12,7 +13,6 @@ const focusAreas = [
   "Computer Vision",
   "NLP",
   "Deep Learning",
-  "Explainable AI",
 ];
 
 export function About() {
@@ -21,18 +21,28 @@ export function About() {
       <div className="max-w-6xl mx-auto px-6">
         <SectionHeading
           label="About Me"
-          title="Backend Systems With AI at the Core"
+          title="Agentic AI, Backend & Vision in Production"
         />
 
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <ScrollReveal>
             <div className="space-y-5 text-[var(--muted)] leading-relaxed">
               <p>
-                I&apos;m an <span className="text-violet-400 font-medium">AI Full Stack Engineer</span> at{" "}
-                <span className="text-violet-400 font-medium">A&apos;sTechware</span>, where I build backend
-                systems, APIs, and automation platforms with LLMs and GenAI wired into real business
-                workflows: RAG pipelines, agentic workflows, and vector search behind Node.js and Ruby on
-                Rails services with React on the front.
+                I&apos;m an <span className="text-violet-400 font-medium">Agentic AI Engineer</span> at{" "}
+                <a
+                  href="https://sparkai.ae/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-violet-400 font-medium hover:underline"
+                >
+                  Spark AI
+                </a>, where I build autonomous
+                multi-agent systems and LLM-powered automation for real businesses: lead-qualification
+                agents with CRM integration, n8n and LangGraph orchestration, RAG pipelines, and computer
+                vision for document- and image-based tasks. Previously I was an AI Full Stack Engineer at{" "}
+                <span className="text-violet-400 font-medium">A&apos;sTechware</span>, shipping RAG
+                pipelines, agent orchestration, and production AI features across Node.js and FastAPI
+                with React on the front.
               </p>
               <p>
                 I graduated from the University of Management and Technology with a BS in Computer Science
@@ -45,11 +55,12 @@ export function About() {
               </p>
               <p>
                 Outside work I ship open source and publish models on Hugging Face, tools like{" "}
-                <span className="text-blue-400 font-medium">DeepContext</span> (hierarchical memory for AI agents),{" "}
-                <span className="text-blue-400 font-medium">AgentTrace</span> (multi-agent observability), and{" "}
-                <span className="text-blue-400 font-medium">Specter AI</span> (privacy-first meeting copilot).
-                I led the AI/ML team at Google Developer Group on Campus UMT and served as a Beta Microsoft
-                Student Ambassador, organizing tech summits across 15 universities.
+                <span className="text-blue-400 font-medium">DeepContext</span> (hierarchical memory for AI
+                agents) and medical-imaging work like{" "}
+                <span className="text-blue-400 font-medium">Radisist</span>, alongside computer vision and
+                applied ML research. I led the AI/ML team at Google Developer Group on Campus UMT and
+                served as a Beta Microsoft Student Ambassador, organizing tech summits across 15
+                universities.
               </p>
 
               <div className="flex flex-wrap gap-2 pt-2">

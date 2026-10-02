@@ -39,10 +39,15 @@ export function Hero() {
         className="relative z-10 max-w-4xl mx-auto px-6 text-center"
       >
         <motion.div variants={item}>
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium border border-violet-500/30 bg-violet-500/10 text-violet-400 mb-8">
+          <a
+            href="https://sparkai.ae/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium border border-violet-500/30 bg-violet-500/10 text-violet-400 mb-8 hover:border-violet-500/50 transition-colors"
+          >
             <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-            AI Full Stack Engineer @ A&apos;sTechware
-          </span>
+            Agentic AI Engineer @ Spark AI
+          </a>
         </motion.div>
 
         <motion.p variants={item} className="text-lg text-[var(--muted)] mb-2">

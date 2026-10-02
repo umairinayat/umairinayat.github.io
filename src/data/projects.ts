@@ -72,37 +72,6 @@ export const projects: Project[] = [
     highlight: "Z.ai for Startups",
   },
   {
-    id: "specter-ai",
-    title: "Specter AI",
-    description:
-      "Open-source, privacy-first AI screen & meeting copilot. Transparent always-on-top overlay invisible to screen share, with real-time OCR and audio transcription.",
-    tech: ["TypeScript", "Electron", "OCR", "LLMs"],
-    category: "product",
-    github: "https://github.com/umairinayat/Specter-AI",
-    live: "https://umairinayat.github.io/Specter-AI/",
-    featured: true,
-  },
-  {
-    id: "veriaudit",
-    title: "VeriAudit",
-    description:
-      "AI-assisted smart contract security platform that detects vulnerabilities, validates exploitability with reproducible PoCs, and writes verifiable audit attestations on-chain bound to the exact audited code.",
-    tech: ["Solidity", "LLMs", "Security", "Web3"],
-    category: "product",
-    github: "https://github.com/umairinayat/VeriAudit",
-    featured: true,
-  },
-  {
-    id: "agenttrace",
-    title: "AgentTrace",
-    description:
-      "Open-source observability platform for multi-agent AI systems. See exactly what your agents are doing: every step, every decision, every cost.",
-    tech: ["TypeScript", "React", "Node.js", "Observability"],
-    category: "opensource",
-    github: "https://github.com/umairinayat/AgentTrace",
-    featured: true,
-  },
-  {
     id: "sehat-guftagu",
     title: "Sehat Guftagu",
     description:

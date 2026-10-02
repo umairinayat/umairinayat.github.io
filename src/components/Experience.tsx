@@ -80,7 +80,32 @@ export function Experience() {
                     {item.period}
                   </p>
                   <h3 className="text-lg font-bold">{item.title}</h3>
-                  <p className="text-sm text-[var(--muted)] mb-2">{item.organization}</p>
+                  <p className="text-sm text-[var(--muted)] mb-2 flex items-center gap-2">
+                    {item.logo && (
+                      <a
+                        href={item.organizationUrl ?? "#"}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${item.organization} website`}
+                        className="inline-flex items-center rounded-md bg-[#0B0C2A] px-2 py-1 shrink-0"
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={item.logo} alt={`${item.organization} logo`} className="h-5 w-auto" />
+                      </a>
+                    )}
+                    {item.organizationUrl ? (
+                      <a
+                        href={item.organizationUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-violet-400 hover:underline transition-colors"
+                      >
+                        {item.organization}
+                      </a>
+                    ) : (
+                      item.organization
+                    )}
+                  </p>
                   <p className="text-sm text-[var(--muted)] leading-relaxed">
                     {item.description}
                   </p>
