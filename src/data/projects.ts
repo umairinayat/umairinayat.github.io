@@ -19,15 +19,6 @@ export interface Project {
   highlight?: string;
 }
 
-export const categoryColors: Record<ProjectCategory, string> = {
-  research: "text-violet-400 bg-violet-500/10",
-  product: "text-cyan-400 bg-cyan-500/10",
-  opensource: "text-blue-400 bg-blue-500/10",
-  backend: "text-emerald-400 bg-emerald-500/10",
-  ml: "text-green-400 bg-green-500/10",
-  academic: "text-amber-400 bg-amber-500/10",
-};
-
 export const categoryLabels: Record<ProjectCategory, string> = {
   research: "Research",
   product: "Product",

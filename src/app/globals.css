@@ -2,51 +2,446 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  :root {
-    --background: #ffffff;
-    --foreground: #0f172a;
-    --surface: #f8fafc;
-    --surface-border: #e2e8f0;
-    --muted: #64748b;
-    --card-bg: #f1f5f9;
+/* Design system: ten switchable color palettes applied as classes on <html>
+   (.palette-1 … .palette-10). Palette 1 is the default.
+   All colors are HSL so shadcn's hsl(var(--token)) mapping keeps working.
+   The active palette is set pre-boot by the script in src/lib/palettes.ts. */
+
+/* Palettes are intentionally OUTSIDE @layer: Tailwind tree-shakes unused
+   class selectors written inside @layer blocks, and .palette-2 … .palette-10
+   only ever appear as template strings in src/lib/palettes.ts — inside a
+   layer they get purged from the build. Top-level CSS is never purged. */
+:root,
+.palette-1 {
+    /* Acid Lime */
+    --background: 60 13% 95%; /* #F5F5F2 */
+    --surface: 50 25% 95%; /* #F6F5F0 */
+    --foreground: 0 0% 5%; /* #0D0D0D */
+
+    --card: 0 0% 100%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 5%;
+
+    --primary: 77 94% 52%; /* #B5F80F */
+    --primary-foreground: 0 0% 5%;
+
+    --secondary: 338 100% 62%; /* #FF3E85 */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 60 8% 90%; /* #E8E8E4 */
+    --muted-foreground: 0 0% 30%; /* #4D4D4D */
+
+
+    --destructive: 355 100% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 5%;
+    --ring: 0 0% 5%;
+
+    --band: 86 100% 68%; /* #B8FF5A — section band */
+    --dot: 0 0% 82%; /* #D1D1D1 — grid dots */
+    --glow: 312 100% 78%; /* #FF90E8 — hero circle */
+
+    --radius: 0.75rem;
   }
 
-  .dark {
-    --background: #0f172a;
-    --foreground: #f8fafc;
-    --surface: rgba(255, 255, 255, 0.03);
-    --surface-border: rgba(255, 255, 255, 0.06);
-    --muted: #94a3b8;
-    --card-bg: rgba(255, 255, 255, 0.03);
+  .palette-2 {
+    /* Cobalt Punch */
+    --background: 223 47% 97%;
+    --surface: 223 47% 97%;
+    --foreground: 222 39% 6%;
+
+    --card: 0 0% 100%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 39% 6%;
+
+    --primary: 222 100% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 25 100% 50%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 220 12% 90%;
+    --muted-foreground: 0 0% 30%;
+
+
+    --destructive: 355 100% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 222 39% 6%;
+    --ring: 222 39% 6%;
+
+    --band: 223 100% 71%;
+    --dot: 225 8% 81%;
+    --glow: 25 100% 73%;
+
+    --radius: 0.75rem;
+  }
+
+  .palette-3 {
+    /* Sunset Coral */
+    --background: 35 60% 96%;
+    --surface: 35 60% 96%;
+    --foreground: 27 47% 7%;
+
+    --card: 0 0% 100%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 27 47% 7%;
+
+    --primary: 9 100% 62%;
+    --primary-foreground: 0 0% 5%;
+
+    --secondary: 43 100% 50%;
+    --secondary-foreground: 0 0% 5%;
+
+    --muted: 38 20% 89%;
+    --muted-foreground: 0 0% 30%;
+
+
+    --destructive: 355 100% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 27 47% 7%;
+    --ring: 27 47% 7%;
+
+    --band: 9 100% 75%;
+    --dot: 32 13% 80%;
+    --glow: 43 100% 73%;
+
+    --radius: 0.75rem;
+  }
+
+  .palette-4 {
+    /* Violet Pop */
+    --background: 257 54% 97%;
+    --surface: 257 54% 97%;
+    --foreground: 270 55% 8%;
+
+    --card: 0 0% 100%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 270 55% 8%;
+
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 331 100% 65%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 260 12% 91%;
+    --muted-foreground: 0 0% 30%;
+
+
+    --destructive: 355 100% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 270 55% 8%;
+    --ring: 270 55% 8%;
+
+    --band: 262 83% 73%;
+    --dot: 260 9% 81%;
+    --glow: 332 100% 81%;
+
+    --radius: 0.75rem;
+  }
+
+  .palette-5 {
+    /* Teal Mint */
+    --background: 170 27% 96%;
+    --surface: 170 27% 96%;
+    --foreground: 174 58% 6%;
+
+    --card: 0 0% 100%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 174 58% 6%;
+
+    --primary: 172 83% 46%;
+    --primary-foreground: 0 0% 5%;
+
+    --secondary: 12 100% 67%;
+    --secondary-foreground: 0 0% 5%;
+
+    --muted: 170 11% 89%;
+    --muted-foreground: 0 0% 30%;
+
+
+    --destructive: 355 100% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 174 58% 6%;
+    --ring: 174 58% 6%;
+
+    --band: 172 71% 65%;
+    --dot: 173 8% 80%;
+    --glow: 12 100% 82%;
+
+    --radius: 0.75rem;
+  }
+
+  .palette-6 {
+    /* Tomato Punch — #E5484D (Radix tomato9) + #0090FF (Radix blue9) */
+    --background: 358 50% 96%;
+    --surface: 358 50% 96%;
+    --foreground: 358 45% 7%;
+
+    --card: 0 0% 100%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 358 45% 7%;
+
+    --primary: 358 75% 59%; /* #E5484D */
+    --primary-foreground: 0 0% 5%;
+
+    --secondary: 206 100% 50%; /* #0090FF */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 358 20% 90%;
+    --muted-foreground: 0 0% 30%;
+
+
+    --destructive: 355 100% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 358 45% 7%;
+    --ring: 358 45% 7%;
+
+    --band: 358 100% 72%;
+    --dot: 358 20% 82%;
+    --glow: 206 100% 74%;
+
+    --radius: 0.75rem;
+  }
+
+  .palette-7 {
+    /* Cyan Fizz — #22B8CF (Open Color cyan7) + #F06595 (Open Color pink6) */
+    --background: 188 50% 96%;
+    --surface: 188 50% 96%;
+    --foreground: 190 45% 7%;
+
+    --card: 0 0% 100%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 190 45% 7%;
+
+    --primary: 188 72% 47%; /* #22B8CF */
+    --primary-foreground: 0 0% 5%;
+
+    --secondary: 339 82% 67%; /* #F06595 */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 188 20% 90%;
+    --muted-foreground: 0 0% 30%;
+
+
+    --destructive: 355 100% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 190 45% 7%;
+    --ring: 190 45% 7%;
+
+    --band: 188 100% 70%;
+    --dot: 190 20% 82%;
+    --glow: 339 100% 78%;
+
+    --radius: 0.75rem;
+  }
+
+  .palette-8 {
+    /* Grass Plum — #46A758 (Radix grass9) + #AB4ABA (Radix plum9) */
+    --background: 131 40% 96%;
+    --surface: 131 40% 96%;
+    --foreground: 135 45% 7%;
+
+    --card: 0 0% 100%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 135 45% 7%;
+
+    --primary: 131 41% 46%; /* #46A758 */
+    --primary-foreground: 0 0% 5%;
+
+    --secondary: 292 45% 51%; /* #AB4ABA */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 131 15% 90%;
+    --muted-foreground: 0 0% 30%;
+
+
+    --destructive: 355 100% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 135 45% 7%;
+    --ring: 135 45% 7%;
+
+    --band: 131 75% 67%;
+    --dot: 131 15% 82%;
+    --glow: 292 100% 76%;
+
+    --radius: 0.75rem;
+  }
+
+  .palette-9 {
+    /* Gold Indigo — #FCC419 (Open Color yellow5) + #3B5BDB (Open Color blue8) */
+    --background: 45 60% 96%;
+    --surface: 45 60% 96%;
+    --foreground: 45 40% 7%;
+
+    --card: 0 0% 100%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 45 40% 7%;
+
+    --primary: 45 97% 54%; /* #FCC419 */
+    --primary-foreground: 0 0% 5%;
+
+    --secondary: 228 69% 54%; /* #3B5BDB */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 45 30% 90%;
+    --muted-foreground: 0 0% 30%;
+
+
+    --destructive: 355 100% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 45 40% 7%;
+    --ring: 45 40% 7%;
+
+    --band: 45 100% 62%;
+    --dot: 45 30% 83%;
+    --glow: 228 100% 74%;
+
+    --radius: 0.75rem;
+  }
+
+  .palette-10 {
+    /* Mango Wave — #FD7E14 (Open Color orange6) + #1098AD (Open Color teal7) */
+    --background: 27 60% 96%;
+    --surface: 27 60% 96%;
+    --foreground: 27 45% 7%;
+
+    --card: 0 0% 100%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 27 45% 7%;
+
+    --primary: 27 98% 54%; /* #FD7E14 */
+    --primary-foreground: 0 0% 5%;
+
+    --secondary: 188 83% 37%; /* #1098AD */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 27 30% 90%;
+    --muted-foreground: 0 0% 30%;
+
+
+    --destructive: 355 100% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 27 45% 7%;
+    --ring: 27 45% 7%;
+
+    --band: 27 100% 67%;
+    --dot: 27 30% 83%;
+    --glow: 188 100% 72%;
+
+    --radius: 0.75rem;
+  }
+
+@layer base {
+  * {
+    @apply border-border;
   }
 
   html {
     scroll-behavior: smooth;
+    /* Keep anchored sections clear of the floating navbar. */
+    scroll-padding-top: 6rem;
   }
 
   body {
-    background-color: var(--background);
-    color: var(--foreground);
+    @apply bg-background text-foreground;
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  /* Respect the user's motion preference: neutralize entrance animations
+     and transitions for users who ask for reduced motion. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
-@layer utilities {
-  .gradient-text {
-    @apply bg-gradient-to-r from-violet-500 via-blue-500 to-cyan-500 bg-clip-text text-transparent;
+@layer components {
+  /* Neo-brutalist press interaction: lift on hover, sink on click. */
+  .press-effect {
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .press-effect:hover {
+    box-shadow: 8px 8px 0 0 hsl(var(--foreground));
+    transform: translate(-2px, -2px);
+  }
+  .press-effect:active {
+    box-shadow: 0 0 0 0 hsl(var(--foreground));
+    transform: translate(4px, 4px);
   }
 
-  .glass {
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+  /* Graph-paper line grid used behind the hero. */
+  .bg-lines {
+    background-image: linear-gradient(hsl(var(--foreground)) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--foreground)) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Subtle dot texture used behind content sections. */
+  .bg-dots {
+    background-image: radial-gradient(hsl(var(--foreground) / 0.16) 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+  }
+
+  /* Heavier dot grid used behind the contact section. */
+  .bg-dotgrid {
+    background-image: radial-gradient(hsl(var(--dot)) 2px, transparent 2px);
+    background-size: 24px 24px;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+/* Scrolling ticker (about section) and typing caret. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
   }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 36s linear infinite;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-caret {
+  animation: caret-blink 1s steps(2, start) infinite;
 }

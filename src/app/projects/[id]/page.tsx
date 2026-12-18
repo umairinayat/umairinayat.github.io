@@ -1,68 +1,62 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ExternalLink } from "lucide-react";
+import { ArrowLeft, ExternalLink } from "lucide-react";
+import Chip from "@/components/Chip";
 import { GithubIcon } from "@/components/ui/SocialIcons";
-import { PlainPageShell } from "@/components/PlainPageShell";
-import { projects, categoryLabels } from "@/data/projects";
-import { projectDetails, getProjectDetail } from "@/data/projectDetails";
+import { getProjectDetail, projectDetails } from "@/data/projectDetails";
+import { categoryLabels, projects } from "@/data/projects";
+import { siteConfig } from "@/data/siteConfig";
 
-export async function generateStaticParams() {
+interface PageProps {
+  params: { id: string };
+}
+
+export function generateStaticParams() {
   return projectDetails.map((d) => ({ id: d.id }));
 }
 
-export function generateMetadata({
-  params,
-}: {
-  params: { id: string };
-}): Metadata {
+export function generateMetadata({ params }: PageProps): Metadata {
   const project = projects.find((p) => p.id === params.id);
   const detail = getProjectDetail(params.id);
-  if (!project || !detail) return { title: "Project | Umair Inayat" };
-
-  return {
-    title: `${project.title} | Umair Inayat`,
-    description: detail.tagline,
-  };
+  if (!project || !detail) return { title: `Project | ${siteConfig.name}` };
+  return { title: `${project.title} | ${siteConfig.name}`, description: detail.tagline };
 }
 
-export default function ProjectDetailPage({
-  params,
-}: {
-  params: { id: string };
-}) {
+const linkClass =
+  "press-effect inline-flex items-center gap-2 rounded-lg border-2 border-foreground px-4 py-2 text-sm font-bold shadow-brutal-sm";
+
+export default function ProjectDetailPage({ params }: PageProps) {
   const project = projects.find((p) => p.id === params.id);
   const detail = getProjectDetail(params.id);
   if (!project || !detail) notFound();
 
   return (
-    <PlainPageShell backHref="/projects/" backLabel="All projects">
-      <article className="max-w-4xl mx-auto px-6 py-16">
-        <p className="text-sm text-[var(--muted)] mb-3">
-          {categoryLabels[project.category]}
-          {project.highlight ? `, ${project.highlight}` : ""}
-        </p>
+    <article className="mx-auto max-w-4xl px-4 pb-24 pt-32">
+      <Link
+        href="/projects/"
+        className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest hover:underline"
+      >
+        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+        All projects
+      </Link>
 
-        <h1 className="text-3xl sm:text-4xl font-bold mb-4">{project.title}</h1>
-
-        <p className="text-lg text-[var(--muted)] leading-relaxed mb-6">
-          {detail.tagline}
-        </p>
-
-        {detail.role && (
-          <p className="text-sm text-[var(--muted)] border-l-2 border-violet-500/40 pl-4 mb-8">
-            {detail.role}
-          </p>
-        )}
-
-        <div className="flex flex-wrap gap-4 pb-10 mb-10 border-b border-[var(--surface-border)]">
+      <header className="mt-6 rounded-xl border-2 border-foreground bg-band p-6 shadow-brutal md:p-10">
+        <ul className="flex flex-wrap gap-2">
+          <Chip>{categoryLabels[project.category]}</Chip>
+          {project.highlight && <Chip>{project.highlight}</Chip>}
+        </ul>
+        <h1 className="mt-5 text-4xl font-black tracking-tighter sm:text-5xl">{project.title}</h1>
+        <p className="mt-4 text-lg font-medium leading-relaxed">{detail.tagline}</p>
+        {detail.role && <p className="mt-4 text-sm font-medium text-foreground/80">{detail.role}</p>}
+        <div className="mt-8 flex flex-wrap gap-3">
           <a
             href={project.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[var(--surface-border)] text-sm hover:border-violet-500/40 hover:text-violet-400 transition-all"
+            className={`${linkClass} bg-card`}
           >
-            <GithubIcon className="w-4 h-4" />
+            <GithubIcon className="h-4 w-4" />
             Source code
           </a>
           {project.live && (
@@ -70,91 +64,80 @@ export default function ProjectDetailPage({
               href={project.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[var(--surface-border)] text-sm hover:border-violet-500/40 hover:text-violet-400 transition-all"
+              className={`${linkClass} bg-secondary text-secondary-foreground`}
             >
-              <ExternalLink className="w-4 h-4" />
+              <ExternalLink className="h-4 w-4" aria-hidden="true" />
               Live site
             </a>
           )}
         </div>
+      </header>
 
-        <div className="space-y-5 text-[var(--muted)] leading-relaxed mb-12">
-          {detail.overview.map((para) => (
-            <p key={para.slice(0, 40)}>{para}</p>
-          ))}
-        </div>
-
-        {detail.metrics && detail.metrics.length > 0 && (
-          <section className="mb-12">
-            <h2 className="text-xl font-bold mb-4">Results</h2>
-            <dl className="divide-y divide-[var(--surface-border)] border-y border-[var(--surface-border)]">
-              {detail.metrics.map((m) => (
-                <div
-                  key={m.label}
-                  className="flex flex-wrap items-baseline justify-between gap-3 py-3"
-                >
-                  <dt className="text-sm text-[var(--muted)]">{m.label}</dt>
-                  <dd className="font-mono font-bold text-violet-400">{m.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-        )}
-
-        {detail.sections.map((section) => (
-          <section key={section.heading} className="mb-12">
-            <h2 className="text-xl font-bold mb-4">{section.heading}</h2>
-            {section.body && (
-              <p className="text-[var(--muted)] leading-relaxed">{section.body}</p>
-            )}
-            {section.bullets && (
-              <ul className="space-y-2 mt-3">
-                {section.bullets.map((b) => (
-                  <li
-                    key={b}
-                    className="text-[var(--muted)] leading-relaxed pl-5 relative"
-                  >
-                    <span className="absolute left-0 top-[0.6em] w-1.5 h-1.5 rounded-full bg-violet-500/60" />
-                    {b}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
+      <div className="mt-12 space-y-5 leading-relaxed text-muted-foreground">
+        {detail.overview.map((para) => (
+          <p key={para}>{para}</p>
         ))}
+      </div>
 
-        <section className="mb-12">
-          <h2 className="text-xl font-bold mb-4">Stack</h2>
-          <dl className="space-y-4">
-            {detail.stack.map((group) => (
-              <div key={group.group} className="sm:flex sm:gap-6">
-                <dt className="text-sm text-[var(--muted)] sm:w-40 sm:shrink-0 mb-2 sm:mb-0">
-                  {group.group}
+      {detail.metrics && (
+        <section className="mt-12">
+          <h2 className="text-2xl font-bold">Results</h2>
+          <dl className="mt-5 grid grid-cols-2 gap-4 md:grid-cols-3">
+            {detail.metrics.map((m) => (
+              <div
+                key={m.label}
+                className="flex flex-col-reverse justify-end rounded-xl border-2 border-foreground bg-card p-4 shadow-brutal-sm"
+              >
+                <dt className="mt-1 font-mono text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
+                  {m.label}
                 </dt>
-                <dd className="flex flex-wrap gap-1.5">
-                  {group.items.map((item) => (
-                    <span
-                      key={item}
-                      className="px-2.5 py-1 text-xs rounded-md bg-violet-500/10 text-violet-300"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </dd>
+                <dd className="text-2xl font-black">{m.value}</dd>
               </div>
             ))}
           </dl>
         </section>
+      )}
 
-        <div className="pt-8 border-t border-[var(--surface-border)] flex flex-wrap gap-6 text-sm">
-          <Link href="/projects/" className="text-violet-400 hover:underline">
-            All projects
-          </Link>
-          <Link href="/" className="text-violet-400 hover:underline">
-            Back to home
-          </Link>
-        </div>
-      </article>
-    </PlainPageShell>
+      {detail.sections.map((section) => (
+        <section key={section.heading} className="mt-12">
+          <h2 className="text-2xl font-bold">{section.heading}</h2>
+          {section.body && (
+            <p className="mt-4 leading-relaxed text-muted-foreground">{section.body}</p>
+          )}
+          {section.bullets && (
+            <ul className="mt-4 space-y-2 text-muted-foreground">
+              {section.bullets.map((b) => (
+                <li key={b} className="flex gap-3 leading-relaxed">
+                  <span className="font-black text-secondary" aria-hidden="true">
+                    →
+                  </span>
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))}
+
+      <section className="mt-12">
+        <h2 className="text-2xl font-bold">Stack</h2>
+        <dl className="mt-5 space-y-4">
+          {detail.stack.map((group) => (
+            <div key={group.group} className="sm:flex sm:gap-6">
+              <dt className="mb-2 font-mono text-xs font-bold sm:mb-0 sm:w-40 sm:shrink-0 sm:pt-1.5">
+                {group.group}
+              </dt>
+              <dd>
+                <ul className="flex flex-wrap gap-2">
+                  {group.items.map((item) => (
+                    <Chip key={item}>{item}</Chip>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </article>
   );
 }

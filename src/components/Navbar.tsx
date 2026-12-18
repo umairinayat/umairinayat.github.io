@@ -1,139 +1,157 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Download } from "lucide-react";
-import { ThemeToggle } from "./ThemeToggle";
+import { useState, type MouseEvent } from "react";
+import Link from "next/link";
+import { Menu } from "lucide-react";
 import { siteConfig } from "@/data/siteConfig";
+import { socials } from "@/components/ui/SocialIcons";
+import { PaletteButton, PaletteRow } from "@/components/PaletteSwitcher";
+import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
-const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
-  { label: "Achievements", href: "#achievements" },
-  { label: "Contact", href: "#contact" },
+const NAV_LINKS = [
+  { label: "About", href: "/#about" },
+  { label: "Timeline", href: "/#experience" },
+  { label: "Work", href: "/#projects" },
+  { label: "Skills", href: "/#skills" },
+  { label: "Certificates", href: "/#certificates" },
+  { label: "Awards", href: "/#awards" },
+  { label: "Contact", href: "/#contact" },
 ];
 
-export function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+/** GitHub and LinkedIn; the full list is in the contact section. */
+const NAV_SOCIALS = socials.slice(0, 2);
 
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+function SocialLinks() {
+  return (
+    <>
+      {NAV_SOCIALS.map(({ label, href, Icon }) => (
+        <a
+          key={label}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex h-9 w-9 items-center justify-center rounded-lg border-2 border-foreground bg-card transition-all hover:-translate-y-0.5 hover:bg-foreground hover:text-background"
+          aria-label={label}
+        >
+          <Icon className="h-4 w-4" />
+        </a>
+      ))}
+    </>
+  );
+}
 
-  const handleClick = (href: string) => {
-    setIsOpen(false);
-    const el = document.querySelector(href);
-    el?.scrollIntoView({ behavior: "smooth" });
+/** Monogram badge: bordered lime square with an inner circle and initials. */
+function Monogram() {
+  return (
+    <span className="relative flex h-9 w-9 items-center justify-center rounded-lg border-2 border-foreground bg-primary shadow-brutal-sm transition-transform group-hover:-translate-y-0.5">
+      <span className="relative flex h-5 w-5 items-center justify-center rounded-full border-[1.5px] border-foreground">
+        <span className="text-[10px] font-black uppercase tracking-tighter text-primary-foreground">{siteConfig.initials}</span>
+        <span className="absolute -right-[1.5px] -top-[1.5px] h-1.5 w-1.5 rounded-full border border-foreground bg-secondary" />
+      </span>
+    </span>
+  );
+}
+
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+
+  /** The Work link lands on the projects title with the fitted deck +
+   *  arrows below it (title + cards + controls share one viewport). Hash stays
+   *  #projects; other links keep native anchor scrolling. */
+  const handleNavClick = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (href !== "/#projects") return;
+    const target = document.getElementById("projects-title");
+    if (!target || !document.getElementById("projects-deck")) return; // mobile stack → native scroll
+    e.preventDefault();
+    if (location.hash !== "#projects") history.pushState(null, "", "#projects");
+    target.scrollIntoView({ block: "start" }); // behavior "auto" defers to CSS smooth scroll
   };
 
   return (
-    <>
-      <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? "glass bg-[var(--background)]/80 border-b border-[var(--surface-border)]"
-            : "bg-transparent"
-        }`}
-      >
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 pb-4">
+      <div className="mx-auto flex max-w-6xl items-center justify-between rounded-xl border-2 border-foreground bg-background/70 px-4 py-2.5 shadow-brutal backdrop-blur-md">
+        <Link href="/#top" className="group flex items-center gap-3">
+          <Monogram />
+          <span className="hidden text-sm font-bold tracking-tight text-foreground sm:block">{siteConfig.name}</span>
+        </Link>
+
+        {/* Full link row only fits from xl (1280px); below that the sheet
+            carries every link, so the header never overflows. */}
+        <nav className="hidden items-center gap-6 xl:flex" aria-label="Main">
+          {NAV_LINKS.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              onClick={(e) => handleNavClick(e, link.href)}
+              className="rounded-md px-2 py-1 text-[14px] font-bold text-foreground transition-all hover:-translate-y-0.5 hover:bg-primary"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="hidden items-center gap-2 md:flex">
+          <PaletteButton />
+          <SocialLinks />
           <a
-            href="#home"
-            onClick={(e) => {
-              e.preventDefault();
-              handleClick("#home");
-            }}
-            className="text-xl font-bold"
+            href={siteConfig.resumePath}
+            download
+            className="ml-2 flex h-9 items-center justify-center rounded-lg border-2 border-foreground bg-secondary px-5 text-[14px] font-bold text-secondary-foreground shadow-brutal-sm transition-transform hover:-translate-y-0.5"
           >
-            UI<span className="text-violet-500">.</span>
+            Resume
           </a>
-
-          <div className="hidden lg:flex items-center gap-6">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleClick(link.href);
-                }}
-                className="text-sm text-[var(--muted)] hover:text-violet-400 transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-
-          <div className="flex items-center gap-3">
-            <ThemeToggle />
-            <a
-              href={siteConfig.resumePath}
-              download
-              className="hidden sm:flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-gradient-to-r from-violet-500 to-blue-500 rounded-lg hover:opacity-90 transition-opacity"
-            >
-              <Download className="w-3.5 h-3.5" />
-              Resume
-            </a>
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="lg:hidden w-9 h-9 flex items-center justify-center"
-              aria-label="Toggle menu"
-            >
-              {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-          </div>
         </div>
-      </nav>
 
-      <AnimatePresence>
-        {isOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/50 z-40 lg:hidden"
-              onClick={() => setIsOpen(false)}
-            />
-            <motion.div
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed top-0 right-0 bottom-0 w-72 bg-[var(--background)] border-l border-[var(--surface-border)] z-50 lg:hidden p-6 pt-20"
+        <Sheet open={open} onOpenChange={setOpen}>
+          <SheetTrigger asChild>
+            <button
+              type="button"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border-2 border-foreground bg-card xl:hidden"
+              aria-label="Open menu"
             >
-              <div className="flex flex-col gap-4">
-                {navLinks.map((link) => (
-                  <a
-                    key={link.href}
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </SheetTrigger>
+          <SheetContent side="right" className="flex w-72 flex-col gap-6 border-l-2 border-foreground bg-background">
+            <SheetTitle className="sr-only">Navigation menu</SheetTitle>
+            <SheetDescription className="sr-only">
+              Jump to a section of my portfolio, or grab my resume and social links.
+            </SheetDescription>
+            <nav className="flex flex-col gap-2" aria-label="Mobile">
+              {NAV_LINKS.map((link) => (
+                <SheetClose asChild key={link.href}>
+                  <Link
                     href={link.href}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleClick(link.href);
-                    }}
-                    className="text-lg text-[var(--muted)] hover:text-violet-400 transition-colors"
+                    onClick={(e) => handleNavClick(e, link.href)}
+                    className="rounded-lg border-2 border-foreground bg-card px-4 py-3 text-base font-bold shadow-brutal-sm transition-transform hover:-translate-y-0.5 hover:bg-primary"
                   >
                     {link.label}
-                  </a>
-                ))}
-                <a
-                  href={siteConfig.resumePath}
-                  download
-                  className="mt-4 flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-white bg-gradient-to-r from-violet-500 to-blue-500 rounded-lg"
-                >
-                  <Download className="w-4 h-4" />
-                  Download Resume
-                </a>
+                  </Link>
+                </SheetClose>
+              ))}
+            </nav>
+
+            <div className="flex flex-col gap-3">
+              <a
+                href={siteConfig.resumePath}
+                download
+                className="flex h-10 items-center justify-center rounded-lg border-2 border-foreground bg-secondary px-5 text-sm font-bold text-secondary-foreground shadow-brutal-sm"
+              >
+                Resume
+              </a>
+              <div className="flex gap-2">
+                <SocialLinks />
               </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
-    </>
+            </div>
+
+            {/* Palette picker lives in the footer of the sheet so the mobile
+                menu mirrors the desktop navbar's capabilities. */}
+            <div className="mt-auto rounded-lg border-2 border-foreground bg-foreground p-3">
+              <PaletteRow />
+            </div>
+          </SheetContent>
+        </Sheet>
+      </div>
+    </header>
   );
 }

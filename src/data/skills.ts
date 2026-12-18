@@ -1,13 +1,11 @@
 export interface SkillCategory {
   title: string;
-  color: "violet" | "blue" | "cyan" | "emerald";
   skills: string[];
 }
 
 export const skillCategories: SkillCategory[] = [
   {
     title: "AI & GenAI",
-    color: "violet",
     skills: [
       "LLM APIs",
       "RAG Pipelines",
@@ -30,7 +28,6 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     title: "Backend & APIs",
-    color: "blue",
     skills: [
       "Node.js",
       "Ruby on Rails",
@@ -48,7 +45,6 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     title: "ML & Computer Vision",
-    color: "cyan",
     skills: [
       "PyTorch",
       "TensorFlow",
@@ -70,7 +66,6 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     title: "Frontend & Infra",
-    color: "emerald",
     skills: [
       "React",
       "Next.js",

@@ -1,29 +1,25 @@
-import { Navbar } from "@/components/Navbar";
-import { Hero } from "@/components/Hero";
-import { Stats } from "@/components/Stats";
-import { About } from "@/components/About";
-import { Experience } from "@/components/Experience";
-import { Skills } from "@/components/Skills";
-import { Projects } from "@/components/Projects";
-import { Achievements } from "@/components/Achievements";
-import { Contact } from "@/components/Contact";
-import { Footer } from "@/components/Footer";
+import About from "@/sections/About";
+import Awards from "@/sections/Awards";
+import Certificates from "@/sections/Certificates";
+import Contact from "@/sections/Contact";
+import Experience from "@/sections/Experience";
+import Hero from "@/sections/Hero";
+import Marquee from "@/sections/Marquee";
+import Projects from "@/sections/Projects";
+import Skills from "@/sections/Skills";
 
 export default function Home() {
   return (
     <>
-      <Navbar />
-      <main>
-        <Hero />
-        <Stats />
-        <About />
-        <Experience />
-        <Skills />
-        <Projects />
-        <Achievements />
-        <Contact />
-      </main>
-      <Footer />
+      <Hero />
+      <Marquee />
+      <About />
+      <Experience />
+      <Projects />
+      <Skills />
+      <Certificates />
+      <Awards />
+      <Contact />
     </>
   );
 }

@@ -1,0 +1,109 @@
+% Build (from this folder): xelatex Umair_Resume.tex
+% Then copy Umair_Resume.pdf to ../public/Umair_Resume.pdf
+\documentclass[a4paper,10pt]{article}
+
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage[scale=0.9, top=.4in, bottom=.4in]{geometry}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{hyperref}
+
+\definecolor{ink}{HTML}{1C033C}
+\definecolor{accent}{HTML}{371E77}
+\hypersetup{
+  hidelinks,
+  pdftitle={Umair Inayat - Agentic AI Engineer},
+  pdfauthor={Umair Inayat},
+}
+
+\setmainfont{Arial}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+
+\titleformat{\section}{\large\bfseries\color{ink}\raggedright}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{7pt}{4pt}
+
+\setlist[itemize]{nosep, leftmargin=1.5em, itemsep=1.5pt, topsep=2pt}
+
+\newcommand{\link}[2]{\href{#1}{\underline{\smash{#2}}}}
+% \entry{organisation}{dates}{role}{location}
+\newcommand{\entry}[4]{%
+  \textbf{#1}\hfill\textcolor{accent}{#2}\\[1pt]
+  \textcolor{accent}{\textbf{\textit{#3}}}\hfill\textcolor{accent}{#4}\par}
+% \project{name}{stack}
+\newcommand{\project}[2]{\textbf{#1} \textcolor{accent}{\textbar{} #2}}
+
+\begin{document}
+\small
+
+\begin{center}
+  {\color{ink}\Huge Umair Inayat}\\[7pt]
+  {\color{accent}\normalsize\textbf{Agentic AI Engineer}}\\[5pt]
+  {\color{accent}
+  \href{mailto:umairinayat975@gmail.com}{umairinayat975@gmail.com} \textbar{}
+  0334 2950400 \textbar{} Lahore, Pakistan\\[2pt]
+  \link{https://umairinayat.github.io}{Portfolio} \textbar{}
+  \link{https://github.com/umairinayat}{GitHub} \textbar{}
+  \link{https://www.linkedin.com/in/umairinayat/}{LinkedIn} \textbar{}
+  \link{https://huggingface.co/umairinayat}{Hugging Face} \textbar{}
+  \link{https://www.kaggle.com/umairinayat}{Kaggle} \textbar{}
+  \link{https://leetcode.com/u/Umairinayat/}{LeetCode}}
+\end{center}
+\vspace{-6pt}
+
+\section{Professional Summary}
+Agentic AI Engineer building \textbf{autonomous multi-agent systems} and \textbf{LLM-powered automation} for real businesses at \textbf{Spark AI}. Works across the full stack: agent orchestration with LangGraph and n8n, \textbf{RAG pipelines}, backend APIs, and deep learning and \textbf{computer vision} from training to production. Author of DeepContext, a memory library for AI agents published on PyPI.
+
+\section{Technical Skills}
+\textbf{AI \& Agents:} LangGraph, LangChain, n8n, Claude / OpenAI APIs, RAG, MCP, Qdrant, LoRA / QLoRA, SFT \& DPO, Quantization\\[2pt]
+\textbf{ML \& Vision:} PyTorch, TensorFlow, Hugging Face Transformers, OpenCV, YOLO, CLIP / BiomedCLIP, SAM, scikit-learn, XGBoost\\[2pt]
+\textbf{Backend \& Data:} FastAPI, Django, Node.js, Ruby on Rails, PostgreSQL, MongoDB, Redis, Celery\\[2pt]
+\textbf{Frontend \& Infra:} React, Next.js, Tailwind CSS, Docker, AWS, Azure, CI/CD, Linux, ONNX, Weights \& Biases\\[2pt]
+\textbf{Languages:} Python, TypeScript, JavaScript, SQL, C++
+
+\section{Experience}
+\entry{\link{https://sparkai.ae/}{Spark AI}}{Sep 2026 - Present}{Agentic AI Engineer}{Dubai, UAE}
+\begin{itemize}
+  \item Design and build \textbf{autonomous AI agents} for clients of an AI automation and consulting agency, with multi-step orchestration in \textbf{n8n}, \textbf{LangGraph}, and the Claude and OpenAI APIs.
+  \item Build CRM-integrated \textbf{lead qualification agents}, RAG pipelines, and computer vision extensions for document and image tasks.
+  \item Set up \textbf{human-in-the-loop} escalation through Slack and CRM, and own agents end to end: prototyping, testing, deployment, and monitoring.
+\end{itemize}
+\vspace{4pt}
+\entry{A'sTechware}{Jan 2026 - Aug 2026}{AI Full Stack Engineer}{}
+\begin{itemize}
+  \item Built AI-powered applications, backend systems, and automation platforms for production, with APIs in \textbf{Node.js} and \textbf{Ruby on Rails} and \textbf{React} on the frontend.
+  \item Integrated LLMs into business workflows through prompt engineering, \textbf{RAG pipelines}, agentic workflows, and vector databases.
+\end{itemize}
+\vspace{4pt}
+\entry{Texense}{Jul 2025 - Sep 2025}{AI/ML Engineer Intern}{Remote}
+\begin{itemize}
+  \item Deployed computer vision pipelines in \textbf{PyTorch} and \textbf{OpenCV}, using quantization and mixed-precision inference to reduce latency.
+  \item Built \textbf{FastAPI} model-serving endpoints that put trained models into real-time inference pipelines.
+\end{itemize}
+\vspace{4pt}
+\entry{University of Management and Technology}{Mar 2024 - Jul 2026}{Teaching Assistant}{Lahore, Pakistan}
+\begin{itemize}
+  \item Ran labs and mentored \textbf{100+ students} across Deep Learning, Machine Learning, Data Structures, OOP, and Theory of Automata.
+\end{itemize}
+
+\section{Projects}
+\begin{itemize}
+  \item \project{\link{https://github.com/umairinayat/Radisist}{Radisist}, Medical Imaging AI Platform}{PyTorch, BiomedCLIP, UNet++, Django}: Final year project, \textbf{top 10 of 160}. Modality router trained on 14k images with \textbf{100\%} test accuracy; segmentation up to \textbf{95\%} accuracy and \textbf{88.5\%} Dice across 7 modalities.
+  \item \project{\link{https://github.com/umairinayat/DeepContext}{DeepContext}, Agent Memory Library}{Python, FastAPI, PostgreSQL}: Published on \textbf{PyPI}, with hierarchical concept graphs, hybrid RRF retrieval, and \textbf{179 tests}. Accepted into Z.ai for Startups.
+  \item \project{\link{https://github.com/umairinayat/Sehat_Guftagu}{Sehat Guftagu}, Clinical Assistant}{LangGraph, FastAPI, Next.js}: Bilingual Urdu and English app with \textbf{5 LangGraph agents} for patient triage, symptom analysis, and report generation.
+  \item \project{\link{https://github.com/umairinayat/document-intelligence}{Document Intelligence}, RAG Pipeline}{FastAPI, PostgreSQL, MongoDB, Docker}: Ingests PDF, DOCX, HTML, and images, with dense and sparse \textbf{hybrid retrieval}, re-ranking, and query augmentation.
+\end{itemize}
+
+\section{Education}
+\entry{University of Management and Technology}{2022 - 2026}{B.S. Computer Science}{\textbf{CGPA: 3.82/4.0}}
+
+\section{Awards and Certifications}
+\begin{itemize}
+  \item \textbf{Academic:} Dean's Award (Fall 2023, 2025), Rector's Award (Fall 2024, 4.0 GPA), Merit Award (Spring 2025)
+  \item \textbf{Competitions:} 3rd place, TechnoVerse Comsat ML 2025; 4th place of 30 teams, SofTech ML Challenge 2025
+  \item \textbf{Certifications:} Machine Learning Specialization and Deep Learning Specialization (Coursera), Azure Data Fundamentals (Microsoft), Data Scientist in Python (DataCamp), LLMs \& MCPs (Hugging Face)
+\end{itemize}
+
+\end{document}

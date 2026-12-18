@@ -39,3 +39,7 @@ next-env.d.ts
 
 # local tool metadata
 .claude/
+
+# latex
+/resume/*
+!/resume/*.tex

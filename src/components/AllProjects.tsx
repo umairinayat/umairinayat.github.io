@@ -3,121 +3,109 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
-import { GithubIcon } from "./ui/SocialIcons";
-import {
-  projects,
-  categoryColors,
-  categoryLabels,
-  categoryOrder,
-  type ProjectCategory,
-} from "@/data/projects";
+import Chip from "@/components/Chip";
+import { GithubIcon } from "@/components/ui/SocialIcons";
 import { detailIds } from "@/data/projectDetails";
+import { categoryLabels, categoryOrder, projects, type ProjectCategory } from "@/data/projects";
 
-const filters: { key: ProjectCategory | "all"; label: string }[] = [
-  { key: "all", label: "All" },
-  ...categoryOrder.map((c) => ({ key: c, label: categoryLabels[c] })),
-];
+type Filter = ProjectCategory | "all";
+
+const inCategory = (key: Filter) =>
+  key === "all" ? projects : projects.filter((p) => p.category === key);
+
+const filters: { key: Filter; label: string; count: number }[] = (
+  ["all", ...categoryOrder] as Filter[]
+).map((key) => ({
+  key,
+  label: key === "all" ? "All" : categoryLabels[key],
+  count: inCategory(key).length,
+}));
+
+const linkClass = "inline-flex items-center gap-1.5 font-bold hover:underline";
 
 export function AllProjects() {
-  const [active, setActive] = useState<ProjectCategory | "all">("all");
-
-  const filtered =
-    active === "all" ? projects : projects.filter((p) => p.category === active);
+  const [active, setActive] = useState<Filter>("all");
 
   return (
     <div>
-      <div className="flex flex-wrap gap-2 mb-10">
-        {filters.map((f) => {
-          const count =
-            f.key === "all"
-              ? projects.length
-              : projects.filter((p) => p.category === f.key).length;
-          return (
-            <button
-              key={f.key}
-              onClick={() => setActive(f.key)}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                active === f.key
-                  ? "bg-violet-500 text-white"
-                  : "border border-[var(--surface-border)] text-[var(--muted)] hover:border-violet-500/30"
-              }`}
-            >
-              {f.label} ({count})
-            </button>
-          );
-        })}
+      <div className="mb-10 flex flex-wrap gap-2" role="group" aria-label="Filter by category">
+        {filters.map((f) => (
+          <button
+            key={f.key}
+            type="button"
+            onClick={() => setActive(f.key)}
+            aria-pressed={active === f.key}
+            className={`rounded-full border-2 border-foreground px-4 py-1.5 text-sm font-bold transition-all ${
+              active === f.key
+                ? "bg-foreground text-background"
+                : "bg-card hover:-translate-y-0.5 hover:shadow-brutal-xs"
+            }`}
+          >
+            {f.label} ({f.count})
+          </button>
+        ))}
       </div>
 
-      <ul className="divide-y divide-[var(--surface-border)] border-y border-[var(--surface-border)]">
-        {filtered.map((project) => {
-          const hasDetail = detailIds.has(project.id);
-          return (
-            <li key={project.id} className="py-6">
-              <div className="flex flex-wrap items-center gap-2 mb-2">
-                <h2 className="text-lg font-bold">
-                  {hasDetail ? (
-                    <Link
-                      href={`/projects/${project.id}/`}
-                      className="hover:text-violet-400 transition-colors"
-                    >
-                      {project.title}
-                    </Link>
-                  ) : (
-                    project.title
-                  )}
-                </h2>
-                <span
-                  className={`text-xs px-2.5 py-1 rounded-md ${categoryColors[project.category]}`}
+      <ul className="grid gap-6 md:grid-cols-2">
+        {inCategory(active).map((project) => (
+          <li
+            key={project.id}
+            className="flex flex-col rounded-xl border-2 border-foreground bg-card p-6 shadow-brutal"
+          >
+            <div className="flex flex-wrap gap-2 font-mono text-[11px] font-bold">
+              <span className="rounded-full border-2 border-foreground bg-band px-3 py-1">
+                {categoryLabels[project.category]}
+              </span>
+              {project.highlight && (
+                <span className="rounded-full border-2 border-foreground bg-glow px-3 py-1">
+                  {project.highlight}
+                </span>
+              )}
+            </div>
+            <h2 className="mt-4 text-xl font-bold">{project.title}</h2>
+            <p className="mb-5 mt-2 text-sm leading-relaxed text-muted-foreground">
+              {project.description}
+            </p>
+            <ul className="mt-auto flex flex-wrap gap-2">
+              {project.tech.map((t) => (
+                <Chip key={t}>{t}</Chip>
+              ))}
+            </ul>
+            <div className="mt-5 flex flex-wrap gap-5 text-sm">
+              {detailIds.has(project.id) && (
+                <Link
+                  href={`/projects/${project.id}/`}
+                  className={linkClass}
+                  aria-label={`${project.title} write-up`}
                 >
-                  {categoryLabels[project.category]}
-                </span>
-                {project.highlight && (
-                  <span className="text-xs px-2.5 py-1 rounded-md border border-amber-500/30 bg-amber-500/10 text-amber-400">
-                    {project.highlight}
-                  </span>
-                )}
-              </div>
-
-              <p className="text-sm text-[var(--muted)] leading-relaxed mb-3 max-w-3xl">
-                {project.description}
-              </p>
-
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-                <span className="text-xs text-[var(--muted)]">
-                  {project.tech.join(", ")}
-                </span>
+                  Write-up →
+                </Link>
+              )}
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClass}
+                aria-label={`${project.title} source code`}
+              >
+                <GithubIcon className="h-3.5 w-3.5" />
+                Code
+              </a>
+              {project.live && (
                 <a
-                  href={project.github}
+                  href={project.live}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[var(--muted)] hover:text-violet-400 transition-colors"
+                  className={linkClass}
+                  aria-label={`${project.title} live site`}
                 >
-                  <GithubIcon className="w-3.5 h-3.5" />
-                  Code
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  Live
                 </a>
-                {project.live && (
-                  <a
-                    href={project.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-[var(--muted)] hover:text-violet-400 transition-colors"
-                  >
-                    <ExternalLink className="w-3.5 h-3.5" />
-                    Live
-                  </a>
-                )}
-                {hasDetail && (
-                  <Link
-                    href={`/projects/${project.id}/`}
-                    className="text-violet-400 hover:underline"
-                  >
-                    Write-up
-                  </Link>
-                )}
-              </div>
-            </li>
-          );
-        })}
+              )}
+            </div>
+          </li>
+        ))}
       </ul>
     </div>
   );
